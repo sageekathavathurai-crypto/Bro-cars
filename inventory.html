@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory — BRO CARS</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" type="image/png" href="logo2.png">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a class="nav-logo" href="index.html">
+      <img src="logo.jpeg" alt="Bro Cars" onerror="this.style.display='none'">
+      <div class="logo-texts">
+        <span class="logo-brand">BRO CARS</span>
+        <span class="logo-tag">Drive Your Dream</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="inventory.html" class="active">Inventory</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="nav-add-btn" onclick="openModal()">
+      <i class="fa-solid fa-plus"></i> Add Car
+    </button>
+    <button class="hamburger" id="ham" onclick="toggleMob()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mob-nav" id="mobNav">
+  <a href="index.html">Home</a>
+  <a href="inventory.html">Inventory</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="#" class="mob-cta" onclick="openModal();closeMob();return false;"><i class="fa-solid fa-plus"></i> Add Car</a>
+</div>
+
+<!-- PAGE HERO -->
+<div style="padding-top:72px;">
+  <div class="page-hero">
+    <h1>Car Inventory</h1>
+    <p>Find Your Perfect Match</p>
+  </div>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar">
+    <div class="filter-row">
+      <input type="text" id="f-search" placeholder="🔍  Search brand, model..." oninput="renderInv()">
+      <select id="f-cond" onchange="renderInv()">
+        <option value="">All Conditions</option>
+        <option value="new">New</option>
+        <option value="used">Used</option>
+      </select>
+      <select id="f-fuel" onchange="renderInv()">
+        <option value="">All Fuel Types</option>
+        <option>Petrol</option><option>Diesel</option><option>Electric</option><option>Hybrid</option><option>CNG</option>
+      </select>
+      <select id="f-trans" onchange="renderInv()">
+        <option value="">All Transmission</option>
+        <option>Manual</option><option>Automatic</option><option>AMT</option><option>CVT</option><option>DCT</option>
+      </select>
+      <select id="f-sort" onchange="renderInv()">
+        <option value="newest">Newest First</option>
+        <option value="price-low">Price: Low → High</option>
+        <option value="price-high">Price: High → Low</option>
+        <option value="year">Year: Newest</option>
+      </select>
+      <button class="btn btn-red btn-md" onclick="openModal()"><i class="fa-solid fa-plus"></i> Add Car</button>
+    </div>
+  </div>
+
+  <!-- CARS GRID -->
+  <div class="container inv-main">
+    <div class="inv-top">
+      <span class="inv-label">Available Vehicles</span>
+      <span class="inv-count" id="inv-count">0 cars</span>
+    </div>
+    <div class="cars-grid" id="invGrid"></div>
+  </div>
+
+  <!-- ADD CAR FORM -->
+  <div class="add-car-wrap" id="add-car">
+    <div class="form-box">
+      <div class="form-box-head">
+        <h2>Add a <span>New Vehicle</span></h2>
+        <p>Enter the details below to list a car for sale on Bro Cars.</p>
+      </div>
+      <div class="form-grid">
+        <div class="ff"><label>Brand / Make *</label><input type="text" id="fc-brand" placeholder="e.g. Honda, Maruti"></div>
+        <div class="ff"><label>Model *</label><input type="text" id="fc-model" placeholder="e.g. City, Swift"></div>
+        <div class="ff"><label>Year</label><input type="number" id="fc-year" placeholder="2023" min="1990" max="2026"></div>
+        <div class="ff"><label>Price (₹)</label><input type="number" id="fc-price" placeholder="850000"></div>
+        <div class="ff"><label>Fuel Type</label>
+          <select id="fc-fuel"><option>Petrol</option><option>Diesel</option><option>Electric</option><option>Hybrid</option><option>CNG</option></select>
+        </div>
+        <div class="ff"><label>Transmission</label>
+          <select id="fc-trans"><option>Manual</option><option>Automatic</option><option>AMT</option><option>CVT</option><option>DCT</option></select>
+        </div>
+        <div class="ff"><label>Mileage / KM</label><input type="text" id="fc-km" placeholder="e.g. 15,000 km or New"></div>
+        <div class="ff"><label>Condition</label>
+          <select id="fc-cond"><option value="new">New</option><option value="used">Used</option></select>
+        </div>
+        <div class="ff"><label>Color</label><input type="text" id="fc-color" placeholder="Pearl White"></div>
+        <div class="ff"><label>Status</label>
+          <select id="fc-status"><option value="available">Available</option><option value="sold">Sold</option></select>
+        </div>
+        <div class="ff full"><label>Description</label><textarea id="fc-desc" placeholder="Brief description..."></textarea></div>
+        <div class="ff full">
+          <label>Car Photo — Upload File</label>
+          <div class="upload-drop">
+            <span class="upload-icon">📷</span>
+            <p class="upload-text">Click to upload car photo</p>
+            <input type="file" id="fc-img-file" accept="image/*" onchange="formFileUpload(event)">
+            <img id="form-img-preview" alt="Preview">
+          </div>
+        </div>
+        <div class="ff full">
+          <div class="or-div"><span>or paste image URL</span></div>
+          <label>Image URL</label>
+          <input type="url" id="fc-img-url" placeholder="https://example.com/car.jpg">
+          <p class="hint">Paste a direct image link (Unsplash works great)</p>
+        </div>
+      </div>
+      <div style="margin-top:2rem;">
+        <button class="btn btn-red btn-lg" style="width:100%;justify-content:center;" onclick="submitFormCar()">
+          <i class="fa-solid fa-cloud-arrow-up"></i> Publish Listing
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <img class="footer-logo" src="logo.jpeg" alt="Bro Cars" onerror="this.style.display='none'">
+        <span class="footer-brand-name">BRO CARS</span>
+        <span class="footer-tag">Drive Your Dream</span>
+        <p class="footer-about">Your trusted destination for new and pre-owned vehicles. Quality cars, honest prices, exceptional service.</p>
+        <div class="footer-social">
+          <a href="#" class="soc-btn"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="soc-btn"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#" class="soc-btn"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" class="soc-btn"><i class="fa-brands fa-facebook-f"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Quick Links</div>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="inventory.html">Inventory</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Car Types</div>
+        <ul>
+          <li><a href="inventory.html">New Cars</a></li>
+          <li><a href="inventory.html">Used Cars</a></li>
+          <li><a href="inventory.html">Petrol Cars</a></li>
+          <li><a href="inventory.html">Diesel Cars</a></li>
+          <li><a href="inventory.html">Electric Cars</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <ul>
+          <li><a href="tel:076 123 43210"><i class="fa-solid fa-phone" style="color:var(--red);width:16px"></i> 076 123 43210</a></li>
+          <li><a href="https://wa.me/076 123 43210" target="_blank"><i class="fa-brands fa-whatsapp" style="color:#25d366;width:16px"></i> WhatsApp Us</a></li>
+          <li><a href="mailto:info@brocars.in"><i class="fa-solid fa-envelope" style="color:var(--red);width:16px"></i> info@brocars.in</a></li>
+          <li><a href="#"><i class="fa-solid fa-location-dot" style="color:var(--red);width:16px"></i> Jaffna, Sri Lanka</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p style="color: rgb(233, 233, 241);">© <span id="yr"></span> Bro Cars. All rights reserved.</p>
+      <p style="color: rgb(233, 233, 241);">Built with ❤️ for WEBbuilders.LK</p>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="carModal">
+  <div class="modal">
+    <div class="modal-head">
+      <span class="modal-title" id="modalTitle">ADD NEW CAR</span>
+      <button class="modal-close" onclick="closeModal()">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-grid">
+        <div class="mf"><label>Car Name *</label><input type="text" id="m-name" placeholder="e.g., City, Swift"></div>
+        <div class="mf"><label>Brand *</label><input type="text" id="m-brand" placeholder="e.g., Honda, Maruti"></div>
+        <div class="mf"><label>Year</label><input type="number" id="m-year" placeholder="2023" min="1990" max="2026"></div>
+        <div class="mf"><label>Price (₹)</label><input type="number" id="m-price" placeholder="850000"></div>
+        <div class="mf"><label>Fuel</label><select id="m-fuel"><option>Petrol</option><option>Diesel</option><option>Electric</option><option>Hybrid</option><option>CNG</option></select></div>
+        <div class="mf"><label>Transmission</label><select id="m-trans"><option>Manual</option><option>Automatic</option><option>AMT</option><option>CVT</option><option>DCT</option></select></div>
+        <div class="mf"><label>KM / Mileage</label><input type="text" id="m-km" placeholder="15,000 km or New"></div>
+        <div class="mf"><label>Condition</label><select id="m-cond"><option value="new">New</option><option value="used">Used</option></select></div>
+        <div class="mf"><label>Color</label><input type="text" id="m-color" placeholder="Pearl White"></div>
+        <div class="mf"><label>Status</label><select id="m-status"><option value="available">Available</option><option value="sold">Sold</option></select></div>
+        <div class="mf full"><label>Description</label><textarea id="m-desc" placeholder="Brief description..."></textarea></div>
+        <div class="mf full">
+          <label>Upload Photo</label>
+          <div class="modal-upload">
+            <span style="font-size:1.8rem;display:block;margin-bottom:.4rem;">📷</span>
+            <p style="font-family:var(--font-ui);color:var(--silver-dk);font-size:.85rem;">Click to upload photo</p>
+            <input type="file" id="m-img-file" accept="image/*" onchange="modalFileUpload(event)">
+            <img id="modal-img-prev" alt="Preview">
+          </div>
+        </div>
+        <div class="mf full">
+          <div class="or-div"><span>or paste image URL</span></div>
+          <label>Image URL</label>
+          <input type="url" id="m-img-url" placeholder="https://example.com/car.jpg">
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline btn-md" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-silver btn-md" onclick="saveCar()"><i class="fa-solid fa-cloud-arrow-up"></i> Save Car</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fa-solid fa-chevron-up"></i></button>
+
+<script src="app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('yr').textContent = new Date().getFullYear();
+    renderInv();
+    // If URL has #add-car, scroll to form
+    if(window.location.hash === '#add-car') {
+      setTimeout(()=>document.getElementById('add-car').scrollIntoView({behavior:'smooth'}), 300);
+    }
+  });
+</script>
+</body>
+</html>

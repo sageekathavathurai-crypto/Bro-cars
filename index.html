@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BRO CARS — Drive Your Dream</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" type="image/png" href="logo2.png">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a class="nav-logo" href="index.html">
+      <img src="logo.jpeg" alt="Bro Cars" onerror="this.style.display='none'">
+      <div class="logo-texts">
+        <span class="logo-brand">BRO CARS</span>
+        <span class="logo-tag">Drive Your Dream</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="inventory.html">Inventory</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="nav-add-btn" onclick="window.location.href='inventory.html#add-car'">
+      <i class="fa-solid fa-plus"></i> Add Car
+    </button>
+    <button class="hamburger" id="ham" onclick="toggleMob()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mob-nav" id="mobNav">
+  <a href="index.html">Home</a>
+  <a href="inventory.html">Inventory</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="inventory.html#add-car" class="mob-cta"><i class="fa-solid fa-plus"></i> Add Car</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="hero.png"
+         alt="Premium Car" onerror="this.parentElement.style.background='linear-gradient(135deg,#0d0d0d,#1a1a1a)'">
+  </div>
+  
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow"><i class="fa-solid fa-star"></i>&nbsp; Welcome to the Elite</div>
+      <h1>
+        <span class="l1">DRIVE YOUR</span>
+        <span class="l2">DREAM</span>
+      </h1>
+      <p class="hero-desc">Discover the finest collection of premium vehicles. Quality cars, honest prices, exceptional service — right here in Jaffna.</p>
+      <div class="hero-btns">
+        <a href="inventory.html" class="btn btn-red btn-lg"><i class="fa-solid fa-car"></i> Explore Cars</a>
+        <a href="contact.html"   class="btn btn-outline btn-lg">Contact Us</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-arr"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="stats-inner">
+      <div class="stat-item"><span class="stat-num" id="hs-total">0</span><div class="stat-label">Cars Listed</div></div>
+      <div class="stat-item"><span class="stat-num" id="hs-new">0</span><div class="stat-label">New Cars</div></div>
+      <div class="stat-item"><span class="stat-num" id="hs-used">0</span><div class="stat-label">Used Cars</div></div>
+      <div class="stat-item"><span class="stat-num">100%</span><div class="stat-label">Satisfaction</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY US -->
+<div class="sec">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Why Choose Us?</span>
+      <h2 class="sec-title">We Make Car Buying <span class="accent">Easy</span></h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card"><span class="fi">🛡️</span><div class="ft">Verified Cars</div><div class="fd">Every car is thoroughly inspected and verified before listing. You get exactly what you see.</div></div>
+      <div class="feature-card"><span class="fi">💰</span><div class="ft">Best Prices</div><div class="fd">Competitive market pricing with transparent deals. No hidden charges, no surprises.</div></div>
+      <div class="feature-card"><span class="fi">📋</span><div class="ft">Full Documentation</div><div class="fd">RC, insurance, and transfer documentation handled smoothly for your peace of mind.</div></div>
+      <div class="feature-card"><span class="fi">🤝</span><div class="ft">After-Sale Support</div><div class="fd">Our relationship doesn't end at the sale. We're here for you even after you drive away.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURED CARS -->
+<div class="featured-sec">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Latest Arrivals</span>
+      <h2 class="sec-title">Featured <span class="accent">Cars</span></h2>
+    </div>
+    <div class="featured-grid" id="featuredGrid">
+      <div class="empty-state"><div class="ei">🚗</div><p>No cars yet</p><small>Go to Inventory to add cars</small></div>
+    </div>
+    <div style="text-align:center;margin-top:3rem;">
+      <a href="inventory.html" class="btn btn-outline-red btn-lg">View All Cars <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-sec">
+  <div class="container">
+    <h2>Ready to Find Your Dream Car?</h2>
+    <p>Browse our full inventory or get in touch today</p>
+    <div class="hero-btns" style="justify-content:center;">
+      <a href="inventory.html" class="btn btn-red btn-lg"><i class="fa-solid fa-car"></i> Browse Inventory</a>
+      <a href="contact.html"   class="btn btn-outline btn-lg">Get in Touch</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <img class="footer-logo" src="logo.jpeg" alt="Bro Cars" onerror="this.style.display='none'">
+        <span class="footer-brand-name">BRO CARS</span>
+        <span class="footer-tag">Drive Your Dream</span>
+        <p class="footer-about">Your trusted destination for new and pre-owned vehicles. Quality cars, honest prices, exceptional service.</p>
+        <div class="footer-social">
+          <a href="#" class="soc-btn"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="soc-btn"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#" class="soc-btn"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" class="soc-btn"><i class="fa-brands fa-facebook-f"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Quick Links</div>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="inventory.html">Inventory</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Car Types</div>
+        <ul>
+          <li><a href="inventory.html">New Cars</a></li>
+          <li><a href="inventory.html">Used Cars</a></li>
+          <li><a href="inventory.html">Petrol Cars</a></li>
+          <li><a href="inventory.html">Diesel Cars</a></li>
+          <li><a href="inventory.html">Electric Cars</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <ul>
+          <li><a href="tel:076 123 43210"><i class="fa-solid fa-phone" style="color:var(--red);width:16px"></i> 076 123 43210</a></li>
+          <li><a href="https://wa.me/076 123 43210" target="_blank"><i class="fa-brands fa-whatsapp" style="color:#25d366;width:16px"></i> WhatsApp Us</a></li>
+          <li><a href="mailto:info@brocars.in"><i class="fa-solid fa-envelope" style="color:var(--red);width:16px"></i> info@brocars.in</a></li>
+          <li><a href="#"><i class="fa-solid fa-location-dot" style="color:var(--red);width:16px"></i> Jaffna, Sri Lanka</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p style="color: rgb(233, 233, 241);">© <span id="yr"></span> Bro Cars. All rights reserved.</p>
+      <p style="color: rgb(233, 233, 241);">Built with ❤️ for WEBbuilders.LK</p>
+    </div>
+  </div>
+</footer>
+
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Top">
+  <i class="fa-solid fa-chevron-up"></i>
+</button>
+
+<script src="app.js"></script>
+<script>
+  // Home page: load stats + featured from localStorage
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('yr').textContent = new Date().getFullYear();
+    const cars = JSON.parse(localStorage.getItem('brocars') || '[]');
+    // Stats
+    document.getElementById('hs-total').textContent = cars.length;
+    document.getElementById('hs-new').textContent   = cars.filter(c=>c.cond==='new').length;
+    document.getElementById('hs-used').textContent  = cars.filter(c=>c.cond==='used').length;
+    // Featured
+    const g = document.getElementById('featuredGrid');
+    const list = [...cars].sort((a,b)=>b.id-a.id).filter(c=>c.status!=='sold').slice(0,3);
+    if(list.length) g.innerHTML = list.map((c,i)=>cardHTML(c,i,false)).join('');
+  });
+</script>
+</body>
+</html>

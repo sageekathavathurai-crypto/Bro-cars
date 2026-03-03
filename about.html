@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — BRO CARS</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" type="image/png" href="logo2.png">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a class="nav-logo" href="index.html">
+      <img src="logo.jpeg" alt="Bro Cars" onerror="this.style.display='none'">
+      <div class="logo-texts">
+        <span class="logo-brand">BRO CARS</span>
+        <span class="logo-tag">Drive Your Dream</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="inventory.html">Inventory</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="nav-add-btn" onclick="window.location.href='inventory.html#add-car'">
+      <i class="fa-solid fa-plus"></i> Add Car
+    </button>
+    <button class="hamburger" id="ham" onclick="toggleMob()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mob-nav" id="mobNav">
+  <a href="index.html">Home</a>
+  <a href="inventory.html">Inventory</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="inventory.html#add-car" class="mob-cta"><i class="fa-solid fa-plus"></i> Add Car</a>
+</div>
+
+<div style="padding-top:72px;">
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <h1>About Bro Cars</h1>
+    <p>Our Story · Our Mission · Our Promise</p>
+  </div>
+
+  <!-- STORY -->
+  <div class="container">
+    <div class="about-grid">
+      <div class="a-body">
+        <span class="a-label">Our Story</span>
+        <h2 class="a-title">Born from a Passion for Cars</h2>
+        <p>Bro Cars was founded with one simple goal — to make buying a car an enjoyable, transparent, and trustworthy experience. We noticed how stressful car buying could be, with hidden fees, unclear history, and pushy sales tactics.</p>
+        <p>We decided to do things differently. At Bro Cars, we treat every customer like a friend (a bro!), giving honest advice, fair prices, and quality vehicles they can rely on.</p>
+        <p>From budget hatchbacks to premium sedans, we carefully source every vehicle and stand behind every sale with full support.</p>
+        <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="inventory.html" class="btn btn-red btn-md"><i class="fa-solid fa-car"></i> View Inventory</a>
+          <a href="contact.html"   class="btn btn-outline btn-md">Contact Us</a>
+        </div>
+      </div>
+      <div class="about-visual" >
+        <img class="about-lo" src="logo2.png"  alt="Bro Cars" onerror="this.style.display='none'">
+        <div class="about-brand">BRO CARS</div>
+        <p class="about-quote">"We don't just sell cars — we help you find the right one for your life and budget."</p>
+        <p class="about-attr">— Bro Cars Team</p>
+      </div>
+    </div>
+
+    <!-- VALUES -->
+    <div class="sec-head" style="margin-top:1rem;">
+      <span class="sec-eyebrow">What We Stand For</span>
+      <h2 class="sec-title">Our Core <span class="accent">Values</span></h2>
+    </div>
+    <div class="values-grid">
+      <div class="val-card"><div class="val-icon">🤝</div><div class="val-title">Honesty First</div><div class="val-desc">No hidden costs, no misleading info. We tell you exactly what you're buying.</div></div>
+      <div class="val-card"><div class="val-icon">✅</div><div class="val-title">Quality Assured</div><div class="val-desc">Every vehicle is inspected and certified before it reaches our showroom.</div></div>
+      <div class="val-card"><div class="val-icon">💎</div><div class="val-title">Customer First</div><div class="val-desc">Your satisfaction drives everything we do. We listen, advise, and support you.</div></div>
+      <div class="val-card"><div class="val-icon">🔧</div><div class="val-title">After-Sale Care</div><div class="val-desc">Our support doesn't stop at the sale. We're here whenever you need us.</div></div>
+    </div>
+  </div>
+
+  <!-- TEAM -->
+  <div class="team-sec">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-eyebrow">The People Behind Bro Cars</span>
+        <h2 class="sec-title">Our <span class="accent">Team</span></h2>
+      </div>
+      <div class="team-grid">
+        <div class="team-card"><div class="team-av">👨‍💼</div><div class="team-name">Owner</div><div class="team-role">Founder &amp; CEO</div></div>
+        <div class="team-card"><div class="team-av">🔍</div><div class="team-name">Inspector</div><div class="team-role">Vehicle Specialist</div></div>
+        <div class="team-card"><div class="team-av">📋</div><div class="team-name">Sales Manager</div><div class="team-role">Customer Relations</div></div>
+        <div class="team-card"><div class="team-av">📞</div><div class="team-name">Support Team</div><div class="team-role">After-Sale Care</div></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /padding-top -->
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <img class="footer-logo" src="logo.jpeg" alt="Bro Cars" onerror="this.style.display='none'">
+        <span class="footer-brand-name">BRO CARS</span>
+        <span class="footer-tag">Drive Your Dream</span>
+        <p class="footer-about">Your trusted destination for new and pre-owned vehicles. Quality cars, honest prices, exceptional service.</p>
+        <div class="footer-social">
+          <a href="#" class="soc-btn"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="soc-btn"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#" class="soc-btn"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" class="soc-btn"><i class="fa-brands fa-facebook-f"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Quick Links</div>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="inventory.html">Inventory</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Car Types</div>
+        <ul>
+          <li><a href="inventory.html">New Cars</a></li>
+          <li><a href="inventory.html">Used Cars</a></li>
+          <li><a href="inventory.html">Petrol Cars</a></li>
+          <li><a href="inventory.html">Diesel Cars</a></li>
+          <li><a href="inventory.html">Electric Cars</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <ul>
+          <li><a href="tel:076 123 43210"><i class="fa-solid fa-phone" style="color:var(--red);width:16px"></i> 076 123 43210</a></li>
+          <li><a href="https://wa.me/076 123 43210" target="_blank"><i class="fa-brands fa-whatsapp" style="color:#25d366;width:16px"></i> WhatsApp Us</a></li>
+          <li><a href="mailto:info@brocars.in"><i class="fa-solid fa-envelope" style="color:var(--red);width:16px"></i> info@brocars.in</a></li>
+          <li><a href="#"><i class="fa-solid fa-location-dot" style="color:var(--red);width:16px"></i> Jaffna, Sri Lanka</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p style="color: rgb(233, 233, 241);">© <span id="yr"></span> Bro Cars. All rights reserved.</p>
+      <p style="color: rgb(233, 233, 241);">Built with ❤️ for WEBbuilders.LK</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-wrap" id="toastWrap"></div>
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fa-solid fa-chevron-up"></i></button>
+
+<script src="app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  });
+</script>
+</body>
+</html>
